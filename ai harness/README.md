@@ -11,6 +11,7 @@ demand/                   需求（D-001-xxx.md，模板 _template.md）
 task/                     任务（T-001-xxx.md，模板 _template.md）
 harness/                  workflow.md、definition-of-done.md、verify.ps1
 docs/                     architecture.md、api-contract.md、decisions.md
+script/                   数据库脚本（建表、初始化数据、结构变更）
 .github/
   copilot-instructions.md
   instructions/           api / frontend 编码规范（按路径自动生效）
@@ -45,6 +46,7 @@ front-end/                前端
 - Controller：`[ApiController] [Route("[controller]")] [LogFilter]`，返回 `Task<ApiResult<T>>`，分页用 `ApiResult<PageObject<T>>`。
 - 新增 Service/Repository 必须在 `api/Tickpay.API/DIConfig.cs` 注册。
 - 使用参数化 SQL；不修改 `bin/`、`obj/`。
+- 数据库变更（建表、改字段、初始化数据等）一律以 SQL 脚本形式放入 `script/`，命名 `yyyyMMdd-序号-描述.sql`，不直接改库。
 
 ## 前端约定（`front-end/`）
 

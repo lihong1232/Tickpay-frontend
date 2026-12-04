@@ -13,6 +13,7 @@ AI 按 **需求(demand) → 任务(task) → 实现 → 验证(harness) → 归�
 | `.github/skills/`       | AI 技能（api-dev、frontend-dev、demand-to-task、verify）                      |
 | `.github/instructions/` | 按文件路径自动生效的编码规范                                                  |
 | `docs/`                 | 架构、API 契约、决策记录                                                      |
+| `script/`               | 数据库脚本（建表、初始化数据、结构变更）                                      |
 | `api/`                  | 后端（见 `docs/architecture.md`）                                             |
 | `front-end/`            | 前端（React 19 + TS）                                                         |
 
@@ -33,4 +34,5 @@ AI 按 **需求(demand) → 任务(task) → 实现 → 验证(harness) → 归�
 - 不做需求之外的重构或“顺手优化”。
 - 不提交密钥、连接串；配置走 `appsettings*.json` / `.env`（不入库）。
 - 不修改 `bin/`、`obj/` 目录。
+- 需要生成数据库更新信息（建表、改字段、初始化数据等）时，将 SQL 脚本文件放入 `script/`，命名 `yyyyMMdd-序号-描述.sql`，并在对应任务中注明脚本文件名。
 - 破坏性操作（删除文件、改数据库结构、force push）先征得确认。
