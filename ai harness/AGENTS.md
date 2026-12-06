@@ -14,6 +14,7 @@ AI 按 **需求(demand) → 任务(task) → 实现 → 验证(harness) → 归�
 | `.github/instructions/` | 按文件路径自动生效的编码规范                                                  |
 | `docs/`                 | 架构、API 契约、决策记录                                                      |
 | `script/`               | 数据库脚本（建表、初始化数据、结构变更）                                      |
+| `prototype/`            | 原型图及相关说明，需求文档可引用对应文件                                      |
 | `api/`                  | 后端（见 `docs/architecture.md`）                                             |
 | `front-end/`            | 前端（React 19 + TS）                                                         |
 

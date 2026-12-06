@@ -12,6 +12,7 @@ task/                     任务（T-001-xxx.md，模板 _template.md）
 harness/                  workflow.md、definition-of-done.md、verify.ps1
 docs/                     architecture.md、api-contract.md、decisions.md
 script/                   数据库脚本（建表、初始化数据、结构变更）
+prototype/                原型图及相关说明
 .github/
   copilot-instructions.md
   instructions/           api / frontend 编码规范（按路径自动生效）
