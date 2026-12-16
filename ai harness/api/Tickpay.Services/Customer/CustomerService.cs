@@ -10,14 +10,11 @@ namespace Tickpay.Services.User
     {
         private ICustomerRepository _customerRepository;
         private IUserRepositoryInterface _userRepositoryInterface;
-        private ISystemLogRepositoryInterface _systemLogRepositoryInterface;
 
         public CustomerService(ICustomerRepository customerRepository,
-           ISystemLogRepositoryInterface systemLogRepositoryInterface,
            IUserRepositoryInterface userRepositoryInterface)
         {
             _customerRepository = customerRepository;
-            _systemLogRepositoryInterface = systemLogRepositoryInterface;
             _userRepositoryInterface = userRepositoryInterface;
         }
         public async Task<ApiResult<PageObject<CustomerEntity>>> Get(
@@ -71,15 +68,6 @@ namespace Tickpay.Services.User
                 result.Message = Message.M6;
                 return result;
             }
-            _systemLogRepositoryInterface.Insert(new SystemLogEntity()
-            {
-                UserIdentity = ownerId,
-                TracingId = Guid.NewGuid().ToString(),
-                ModuleId = (int)Module.Customer,
-                CreateAt = DateTime.UtcNow,
-                Type = (int)LogType.Information,
-                Text = $"新增了客户{Newtonsoft.Json.JsonConvert.SerializeObject(entity)}"
-            });
             result.Value = await _customerRepository.Insert(entity).ConfigureAwait(false);
 
             return result;
@@ -99,16 +87,6 @@ namespace Tickpay.Services.User
             }
             var result = await _customerRepository.DeleteCustomer(
                 customerIdentity, realOwnerId).ConfigureAwait(false);
-
-            _systemLogRepositoryInterface.Insert(new SystemLogEntity()
-            {
-                UserIdentity = ownerId,
-                TracingId = Guid.NewGuid().ToString(),
-                ModuleId = (int)Module.Customer,
-                CreateAt = DateTime.UtcNow,
-                Type = (int)LogType.Information,
-                Text = $"删除了客户{customerIdentity}"
-            });
 
             apiResult.Value = result;
             return apiResult;
@@ -139,16 +117,6 @@ namespace Tickpay.Services.User
                 result.Message = Message.M6;
                 return result;
             }
-
-            _systemLogRepositoryInterface.Insert(new SystemLogEntity()
-            {
-                UserIdentity = ownerId,
-                TracingId = Guid.NewGuid().ToString(),
-                ModuleId = (int)Module.Customer,
-                CreateAt = DateTime.UtcNow,
-                Type = (int)LogType.Information,
-                Text = $"修改了客户{Newtonsoft.Json.JsonConvert.SerializeObject(entity)}"
-            });
 
             var exp = Expressionable.Create<CustomerEntity>();
             exp.And(user => user.CustomerIdentity == entity.CustomerIdentity);

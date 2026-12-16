@@ -10,17 +10,14 @@ namespace Tickpay.Services.User
     {
         private IRoleRepository _roleRepository;
         private IUserRepositoryInterface _userRepositoryInterface;
-        private ISystemLogRepositoryInterface _systemLogRepositoryInterface;
         private IRolePermissionRepository _rolePermissionRepository;
 
         public RoleService(IRoleRepository roleRepository,
             IRolePermissionRepository rolePermissionRepository,
-           ISystemLogRepositoryInterface systemLogRepositoryInterface,
            IUserRepositoryInterface userRepositoryInterface)
         {
             _rolePermissionRepository = rolePermissionRepository;
             _roleRepository = roleRepository;
-            _systemLogRepositoryInterface = systemLogRepositoryInterface;
             _userRepositoryInterface = userRepositoryInterface;
         }
     
@@ -55,16 +52,6 @@ namespace Tickpay.Services.User
 
             using (var tran = _roleRepository.BeginTran())
             {
-                _ = _systemLogRepositoryInterface.Insert(new SystemLogEntity()
-                {
-                    UserIdentity = ownerId,
-                    TracingId = Guid.NewGuid().ToString(),
-                    ModuleId = (int)Module.Customer,
-                    CreateAt = DateTime.UtcNow,
-                    Type = (int)LogType.Information,
-                    Text = $"新增了角色{Newtonsoft.Json.JsonConvert.SerializeObject(entity)}"
-                });
-
                 result.Value = await _roleRepository.Insert(entity).ConfigureAwait(false);
 
                 if (entity.Permissions != null)
@@ -102,16 +89,6 @@ namespace Tickpay.Services.User
                 deleteExp.And(role => role.RoleId == roleIdentity);
 
                 await _rolePermissionRepository.Delete(null, deleteExp);
-
-                _ = _systemLogRepositoryInterface.Insert(new SystemLogEntity()
-                {
-                    UserIdentity = ownerId,
-                    TracingId = Guid.NewGuid().ToString(),
-                    ModuleId = (int)Module.Customer,
-                    CreateAt = DateTime.UtcNow,
-                    Type = (int)LogType.Information,
-                    Text = $"删除了角色{roleIdentity}"
-                });
 
                 apiResult.Value = result;
 
@@ -151,16 +128,6 @@ namespace Tickpay.Services.User
 
             using (var tran = _roleRepository.BeginTran())
             {
-                _ = _systemLogRepositoryInterface.Insert(new SystemLogEntity()
-                {
-                    UserIdentity = ownerId,
-                    TracingId = Guid.NewGuid().ToString(),
-                    ModuleId = (int)Module.Customer,
-                    CreateAt = DateTime.UtcNow,
-                    Type = (int)LogType.Information,
-                    Text = $"修改了角色{Newtonsoft.Json.JsonConvert.SerializeObject(entity)}"
-                });
-
                 var exp = Expressionable.Create<RoleEntity>();
                 exp.And(user => user.RoleIdentity == entity.RoleIdentity);
                 exp.And(user => user.RoleOwnerId == realOwnerId);

@@ -12,6 +12,12 @@ namespace templateAPI.Filter
 
         public void OnActionExecuting(ActionExecutingContext context)
         {
+            // 只记录写操作，查询接口不记录
+            if (!HttpMethods.IsPost(context.HttpContext.Request.Method))
+            {
+                return;
+            }
+
             try
             {
                 SystemLogEntity log = BuildLog(context);

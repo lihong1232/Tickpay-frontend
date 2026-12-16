@@ -11,29 +11,15 @@ namespace Tickpay.Services.User
     {
 
         private IRolePermissionRepository _rolePermissionRepository;
-        private ISystemLogRepositoryInterface _systemLogRepositoryInterface;
 
-        public RolePermissionService(IRolePermissionRepository rolePermissionRepository,
-           ISystemLogRepositoryInterface systemLogRepositoryInterface)
+        public RolePermissionService(IRolePermissionRepository rolePermissionRepository)
         {
             _rolePermissionRepository = rolePermissionRepository;
-            _systemLogRepositoryInterface = systemLogRepositoryInterface;
-
         }
 
         public async Task<ApiResult<RolePermissionEntity>> Insert(RolePermissionEntity entity, string ownerId)
         {
             ApiResult<RolePermissionEntity> result = new ApiResult<RolePermissionEntity>();
-
-            _ = _systemLogRepositoryInterface.Insert(new SystemLogEntity()
-            {
-                UserIdentity = ownerId,
-                TracingId = Guid.NewGuid().ToString(),
-                ModuleId = (int)Module.Role,
-                CreateAt = DateTime.UtcNow,
-                Type = (int)LogType.Information,
-                Text = $"新增角色权限{Newtonsoft.Json.JsonConvert.SerializeObject(entity)}"
-            });
 
             result.Value = await _rolePermissionRepository.Insert(entity).ConfigureAwait(false);
            
@@ -55,16 +41,6 @@ namespace Tickpay.Services.User
                 RoleId = roleId,
                 PermissionId = permissionId
             }, exp).ConfigureAwait(false);
-
-            _ = _systemLogRepositoryInterface.Insert(new SystemLogEntity()
-            {
-                UserIdentity = ownerId,
-                TracingId = Guid.NewGuid().ToString(),
-                ModuleId = (int)Module.Role,
-                CreateAt = DateTime.UtcNow,
-                Type = (int)LogType.Information,
-                Text = $"删除了角色权限{roleId},{permissionId}"
-            });
 
             apiResult.Value = result;
             return apiResult;
