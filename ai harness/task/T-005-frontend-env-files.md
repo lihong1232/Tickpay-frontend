@@ -23,7 +23,7 @@ depends_on: []
 ## 实现要点
 
 - 变量统一为 `VITE_API_BASE_URL`。
-- development 用 `/api`，由 `vite.config.ts` 的代理转发到本地后端（默认 `http://localhost:5123`），避免浏览器跨域。
+- development 直接使用 API 启动地址 `http://localhost:5123`（需要后端允许跨域）。
 - qa、production 先用占位符完整地址，如 `https://QA_API_HOST`。
 - 新增脚本 `build:qa`：`tsc -b && vite build --mode qa`。
 - `.gitignore` 在 `.env.*` 之后放行三个文件。
@@ -38,6 +38,6 @@ depends_on: []
 ## 验证结果
 
 - `harness/verify.ps1 -Target front-end`：typecheck、lint、test、build 全部通过
-- 用 Vite 的 loadEnv 检查：development => /api，qa => https://QA_API_HOST，production => https://PROD_API_HOST
+- 用 Vite 的 loadEnv 检查：development => http://localhost:5123，qa => https://QA_API_HOST，production => https://PROD_API_HOST
 - `git check-ignore`：三个环境文件未被忽略，`.env`、`.env.local` 仍被忽略
 - `build:qa` 构建成功；当前代码没有调用请求封装，产物里不含地址，无法从产物验证

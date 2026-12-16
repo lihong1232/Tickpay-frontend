@@ -66,7 +66,19 @@ builder.Services.AddSwaggerGen(d =>
 
 DIConfig.Register(builder);
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("FrontEnd", policy =>
+    {
+        string[] origins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? new string[0];
+        policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod();
+    });
+});
+
 var app = builder.Build();
+
+// 放在最前面，保证异常响应也带跨域头
+app.UseCors("FrontEnd");
 
 //全局的异常过滤 在这有一个统一的返回值
 app.UseExceptionHandler(options =>

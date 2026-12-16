@@ -6,7 +6,7 @@ description: 在 front-end/ 下用 React 19 + TypeScript 开发页面、组件�
 ## 现状
 
 `front-end/` 已用 Vite 初始化（React 19、TS、Redux Toolkit、Vitest）。脚本：`dev`、`build`、`typecheck`、`lint`、`test`。
-后端地址：按环境读取 `.env.development` / `.env.qa` / `.env.production` 中的 `VITE_API_BASE_URL`（开发环境为 `/api`，由 Vite 代理到本地后端）；构建 QA 用 `npm run build:qa`。
+后端地址：按环境读取 `.env.development` / `.env.qa` / `.env.production` 中的 `VITE_API_BASE_URL`（开发环境为 `http://localhost:5123`，即 API 启动地址）；构建 QA 用 `npm run build:qa`。
 全局状态：在 `src/store/` 新增 slice 并注册到 `store/index.ts`，组件使用 `useAppDispatch` / `useAppSelector`。
 
 ## 开发一个功能
