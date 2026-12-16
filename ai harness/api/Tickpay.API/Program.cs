@@ -1,11 +1,30 @@
 ﻿
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.OpenApi.Models;
+using Serilog;
+using Serilog.Events;
+using Serilog.Sinks.PeriodicBatching;
 using System.Net;
 using templateAPI;
+using Tickpay.API.Logging;
+using Tickpay.Infrastructure.InfrastructureLayer;
 using Utility;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, loggerConfig) =>
+{
+    loggerConfig.ReadFrom.Configuration(context.Configuration);
+
+    if (context.Configuration.GetValue<bool>("ErrorLogToDb:Enabled"))
+    {
+        PeriodicBatchingSinkOptions options = new PeriodicBatchingSinkOptions();
+        options.BatchSizeLimit = 50;
+        options.Period = TimeSpan.FromSeconds(5);
+        PeriodicBatchingSink dbSink = new PeriodicBatchingSink(new ErrorLogSink(new ErrorLogRepository()), options);
+        loggerConfig.WriteTo.Sink(dbSink, LogEventLevel.Error);
+    }
+});
 
 Appsettings.Configuration = new ConfigurationBuilder()
     .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
@@ -70,6 +89,7 @@ app.UseExceptionHandler(options =>
                 ErrorMessage = exceptionObject.Error.ToString(),
                 exceptionObject.Error.StackTrace
             });
+            Log.Error(exceptionObject.Error, "未处理异常 {Method} {Url} TraceId={TraceId}", method, url, traceId);
        
             var showMessage = Newtonsoft.Json.JsonConvert.SerializeObject(new
             {

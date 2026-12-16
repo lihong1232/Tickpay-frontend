@@ -2,12 +2,23 @@
 using Quartz.Impl;
 using System.Globalization;
 using templateWorker.Jobs.FirstGroup;
+using templateWorker.Jobs.LogGroup;
 
 namespace templateWorker
 {
     public class JobCollect
     {
         private static object _lock = new object();
+
+        private static Type GetJobClass(JobType jobType)
+        {
+            if (jobType == JobType.LogCleanupJob)
+            {
+                return typeof(LogCleanupJob);
+            }
+            return typeof(FirstJob);
+        }
+
         public async Task<bool> Start()
         {
             try
@@ -19,12 +30,12 @@ namespace templateWorker
                 List<JobDetail> jobDetails = new List<JobDetail>();
                 //每个组有一个任务调度器 添加job
                 FirstGroupJobCollect.AddJobs(jobDetails);
+                LogGroupJobCollect.AddJobs(jobDetails);
 
                 foreach (var jobDetail in jobDetails)
                 {
-                    if (jobDetail.JobType == JobType.FirstJob)
                     {
-                        IJobDetail job = JobBuilder.Create<FirstJob>()
+                        IJobDetail job = JobBuilder.Create(GetJobClass(jobDetail.JobType))
                         .WithIdentity(jobDetail.JobName, jobDetail.JobGroup)
                         .Build();
                         ITrigger trigger = null;
@@ -59,7 +70,7 @@ namespace templateWorker
             }
             catch (Exception ex)
             {
-           
+                Console.WriteLine($"{DateTime.Now}: 启动任务调度失败 {ex}");
             }
             return false;
         }

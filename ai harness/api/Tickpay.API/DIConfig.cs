@@ -25,6 +25,7 @@ namespace templateAPI
         {
             builder.RegisterType<UserRepository>().As<IUserRepositoryInterface>().SingleInstance();
             builder.RegisterType<SystemLogRepository>().As<ISystemLogRepositoryInterface>().SingleInstance();
+            builder.RegisterType<ErrorLogRepository>().As<IErrorLogRepositoryInterface>().SingleInstance();
             builder.RegisterType<CustomerRepository>().As<ICustomerRepository>().SingleInstance();
             builder.RegisterType<RoleRepository>().As<IRoleRepository>().SingleInstance();
             builder.RegisterType<RolePermissionRepository>().As<IRolePermissionRepository>().SingleInstance();

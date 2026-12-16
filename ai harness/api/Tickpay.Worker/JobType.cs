@@ -8,6 +8,7 @@ namespace templateWorker
 {
     public enum JobType
     {
-        FirstJob
+        FirstJob,
+        LogCleanupJob
     }
 }
