@@ -13,7 +13,7 @@ Appsettings.Configuration = new ConfigurationBuilder()
     .AddEnvironmentVariables()
     .Build();
 
-var str = Appsettings.Configuration.GetSection("db:MssqlConnectionString").Value;
+var str = Appsettings.Configuration.GetSection("db:MysqlConnectionString").Value;
 // Add services to the container.
 
 builder.Services.AddControllers();

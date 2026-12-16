@@ -7,12 +7,12 @@ namespace Domain.Infrastructure
     {
         private static string ReadConnection()
         {
-            return Appsettings.Configuration.GetSection("db:MssqlConnectionString").Value;
+            return Appsettings.Configuration.GetSection("db:MysqlConnectionString").Value;
         }
 
         private static string WriteConnection()
         {
-            return Appsettings.Configuration.GetSection("db:MssqlConnectionString").Value;
+            return Appsettings.Configuration.GetSection("db:MysqlConnectionString").Value;
         }
 
         public static SqlSugarScope ReadDb = new SqlSugarScope(new ConnectionConfig()
