@@ -6,8 +6,7 @@
 | ------------------------ | ------------------------------------------------------------------------------------ |
 | `Tickpay.API`            | Controller、Filter（`LogFilter`）、`DIConfig.cs` 注册、`Program.cs`                  |
 | `Tickpay.Services`       | 业务服务，按模块分目录：`<Module>/I<Module>Service.cs` + `<Module>Service.cs`        |
-| `Tickpay.Infrastructure` | 仓储实现 `InfrastructureLayer/*Repository.cs`、`BaseRepository`、`ConnectionManager` |
-| `Tickpay.Domain`         | 领域实体、模型、仓储接口                                                             |
+| `Tickpay.Infrastructure` | 实体、模型、仓储接口与实现 `InfrastructureLayer/*Repository.cs`、`BaseRepository`、`ConnectionManager` |
 | `Tickpay.Worker`         | 后台定时任务                                                                         |
 | `Utility`                | 通用工具（MD5、Redis、校验、配置）                                                   |
 

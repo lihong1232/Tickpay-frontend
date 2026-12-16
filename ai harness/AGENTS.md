@@ -1,6 +1,6 @@
 # AI 主导开发目录
 
-全栈项目：`api/`（C# / ASP.NET Core 分层架构）+ `front-end/`（React 19 + TypeScript）。
+全栈项目：`api/`（C# / ASP.NET Core 分层架构）+ `front-end/`（React 19 + TypeScript + Vite + Redux Toolkit）。
 AI 按 **需求(demand) → 任务(task) → 实现 → 验证(harness) → 归档** 的流程工作。
 
 ## 目录
@@ -32,6 +32,7 @@ AI 按 **需求(demand) → 任务(task) → 实现 → 验证(harness) → 归�
 ## 通用规则
 
 - 回复与文档使用中文，代码标识符使用英文。
+- 代码以简洁易懂为先：不使用最新或冷门语法，优先写直白、常见的写法；方法短小、命名清晰，只在必要处写注释。
 - 不做需求之外的重构或“顺手优化”。
 - 不提交密钥、连接串；配置走 `appsettings*.json` / `.env`（不入库）。
 - 不修改 `bin/`、`obj/` 目录。
